@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>5 Cs of Credit | World-Class Presentation | Peter Phiri</title>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Space Grotesk for modern feel -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #030c1a, #010409);
+      font-family: 'Inter', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+      color: #eef5ff;
+    }
+
+    /* neon glow utilities */
+    :root {
+      --neon-blue: #00f2ff;
+      --neon-deep: #0a6cff;
+      --magpie-dark: #0b1120;
+      --glass-bg: rgba(10, 20, 40, 0.65);
+      --glass-border: rgba(0, 242, 255, 0.25);
+      --card-glow: 0 0 8px rgba(0, 242, 255, 0.3), 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .presentation-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(3, 12, 26, 0.55);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+      overflow: hidden;
+      padding: 2rem 2rem 2rem 2rem;
+      border: 1px solid rgba(0, 242, 255, 0.2);
+    }
+
+    /* header with neon accent */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(0, 242, 255, 0.3);
+      padding-bottom: 1.5rem;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff, #00f2ff, #2b7be4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 12px rgba(0,242,255,0.3);
+    }
+    .header p {
+      font-size: 1.1rem;
+      color: #b0d4ff;
+      margin-top: 0.5rem;
+      letter-spacing: 0.2px;
+    }
+    .author-badge {
+      display: inline-block;
+      margin-top: 0.7rem;
+      background: rgba(0, 242, 255, 0.12);
+      backdrop-filter: blur(4px);
+      padding: 0.3rem 1.1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid rgba(0,242,255,0.5);
+      box-shadow: 0 0 6px #00f2ff40;
+    }
+
+    /* 5 Cs Cards grid - neon glassmorphism */
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 2rem 0 1.8rem;
+      justify-content: center;
+    }
+    .c-card {
+      flex: 1;
+      min-width: 170px;
+      background: rgba(8, 20, 40, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 1.5rem;
+      padding: 1.3rem 0.8rem;
+      text-align: center;
+      border: 1px solid rgba(0, 242, 255, 0.4);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+    .c-card:hover {
+      transform: translateY(-6px);
+      border-color: #00f2ff;
+      box-shadow: 0 0 18px rgba(0,242,255,0.5), 0 12px 22px rgba(0,0,0,0.3);
+      background: rgba(10, 30, 55, 0.85);
+    }
+    .c-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #00f2ff;
+      background: rgba(0, 242, 255, 0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 60px;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 0 6px #00f2ff;
+    }
+    .c-card h3 { font-size: 1.35rem; font-weight: 700; margin: 0.5rem 0 0.3rem; color: #e0f0ff; letter-spacing: -0.2px; }
+    .c-card p { font-size: 0.85rem; color: #bad2ff; font-weight: 400; }
+
+    /* charts row */
+    .charts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 1.8rem 0;
+    }
+    .chart-card {
+      flex: 1;
+      background: rgba(5, 15, 30, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.2rem 1rem;
+      border: 1px solid rgba(0, 242, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.2s;
+    }
+    .chart-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #8bcbff;
+      border-left: 4px solid #00f2ff;
+      padding-left: 0.8rem;
+      text-shadow: 0 0 3px #00f2ff60;
+    }
+    canvas { max-height: 260px; width: 100%; }
+
+    /* importance section neon */
+    .importance-section {
+      background: rgba(0, 20, 45, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.3rem 1.6rem;
+      margin: 1.6rem 0;
+      border: 1px solid rgba(0, 242, 255, 0.5);
+      box-shadow: 0 0 12px rgba(0,242,255,0.2);
+    }
+    .importance-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #ffffff;
+      text-shadow: 0 0 4px #00f2ff;
+    }
+    .importance-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+    .imp-item {
+      flex: 1;
+      min-width: 150px;
+      background: rgba(2, 10, 22, 0.8);
+      border-radius: 1.2rem;
+      padding: 0.9rem;
+      border-left: 3px solid #00f2ff;
+    }
+    .imp-letter { font-weight: 800; font-size: 1.5rem; color: #00f2ff; margin-right: 6px; }
+    .king-message {
+      background: linear-gradient(95deg, rgba(0,242,255,0.1), rgba(10,80,150,0.2));
+      border-radius: 1.2rem;
+      padding: 1rem 1.4rem;
+      margin-top: 1rem;
+      border-left: 8px solid #00f2ff;
+      font-weight: 500;
+      box-shadow: 0 0 10px rgba(0,242,255,0.3);
+    }
+
+    /* Case study with neon border */
+    .case-study {
+      background: rgba(0, 15, 35, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 1.8rem;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0;
+      border: 1px solid #0a6cff;
+      box-shadow: 0 0 15px rgba(10,108,255,0.3);
+    }
+    .case-study h2 { display: flex; align-items: center; gap: 8px; font-size: 1.55rem; color: #bbdeff; margin-bottom: 1rem; text-shadow: 0 0 2px cyan; }
+    .zw-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.6rem;
+    }
+    .zw-card {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      flex: 1;
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      border-top: 3px solid #00f2ff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .zw-card strong { color: #00f2ff; display: block; margin-bottom: 0.4rem; font-size: 1rem; }
+
+    /* target row */
+    .target-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .target-box {
+      flex: 1;
+      background: rgba(2, 12, 28, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(0, 242, 255, 0.4);
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.4rem;
+    }
+    .target-box h3 { font-size: 1.3rem; font-weight: 600; color: #8bcbff; margin-bottom: 0.5rem; }
+    .input-placeholder {
+      background: rgba(0, 242, 255, 0.08);
+      padding: 0.75rem;
+      border-radius: 1rem;
+      font-family: 'Inter', monospace;
+      font-size: 0.85rem;
+      color: #cae3ff;
+      margin: 0.8rem 0;
+      border-left: 2px solid #00f2ff;
+    }
+
+    /* interactive DSCR SIMULATOR — world class feature */
+    .simulator-card {
+      background: linear-gradient(125deg, rgba(0, 40, 70, 0.7), rgba(0, 10, 25, 0.9));
+      backdrop-filter: blur(10px);
+      border-radius: 1.8rem;
+      padding: 1.5rem;
+      margin: 1.8rem 0;
+      border: 1px solid #00f2ff;
+      box-shadow: 0 0 18px rgba(0,242,255,0.3);
+    }
+    .simulator-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      display: flex;
+      gap: 10px;
+    }
+    .dscr-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 1.2rem 0;
+    }
+    .slider-group {
+      flex: 1;
+    }
+    .slider-group label {
+      font-weight: 500;
+      color: #bbdeff;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      background: #0a2a44;
+      height: 4px;
+      border-radius: 5px;
+      -webkit-appearance: none;
+    }
+    input[type="range"]:focus {
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #00f2ff;
+      cursor: pointer;
+      box-shadow: 0 0 6px cyan;
+    }
+    .dscr-result {
+      background: #071a2b;
+      padding: 1rem;
+      border-radius: 1.2rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .dscr-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #00f2ff;
+    }
+    .approval-badge {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      background: #00f2ff20;
+      border: 1px solid #00f2ff;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      font-size: 0.8rem;
+      color: #7aa9dd;
+      border-top: 1px solid rgba(0,242,255,0.3);
+    }
+    @media (max-width: 780px) {
+      .presentation-container { padding: 1rem; }
+    }
+    button, .neo-glow {
+      transition: all 0.2s;
+    }
+  </style>
+</head>
+<body>
+<div class="presentation-container">
+  <div class="header">
+    <h1>⚡ THE 5 Cs OF CREDIT</h1>
+    <p>Order · Strategic Importance · Why CAPACITY is KING</p>
+    <div class="author-badge">✨ Created by Peter Phiri · Credit & Risk Architect ✨</div>
+  </div>
+
+  <!-- 5 Cs in official sequence -->
+  <div class="cards-grid">
+    <div class="c-card"><div class="c-number">1</div><h3>Character</h3><p>Willingness · Integrity · Credit reputation</p></div>
+    <div class="c-card"><div class="c-number">2</div><h3>Capacity</h3><p>Cash flow · DSCR · Repayment ability 👑</p></div>
+    <div class="c-card"><div class="c-number">3</div><h3>Capital</h3><p>Owner's equity · Down payment · Skin in game</p></div>
+    <div class="c-card"><div class="c-number">4</div><h3>Collateral</h3><p>Assets pledged · Security & guarantees</p></div>
+    <div class="c-card"><div class="c-number">5</div><h3>Conditions</h3><p>Economic climate · Industry trends · Loan purpose</p></div>
+  </div>
+
+  <!-- CHARTS: importance + radar -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>📊 Lender Priority Index (Weighted)</h3>
+      <canvas id="importanceChart" width="400" height="250" style="max-width:100%; height:auto; aspect-ratio:4/3"></canvas>
+      <p style="font-size:0.7rem; text-align:center; margin-top:0.5rem; color:#9ac2e0;">Capacity dominates 98/100 — the ultimate kingpin</p>
+    </div>
+    <div class="chart-card">
+      <h3>⚡ 5 Cs Influence Radar</h3>
+      <canvas id="impactChart" width="400" height="250" style="max-width:100%; height:auto; aspect-ratio:4/3"></canvas>
+      <p style="font-size:0.7rem; text-align:center; margin-top:0.5rem; color:#9ac2e0;">Capacity spans across approval decisiveness</p>
+    </div>
+  </div>
+
+  <!-- IMPORTANCE deep dive -->
+  <div class="importance-section">
+    <h2>🔮 Why Capacity Outranks All Others</h2>
+    <div class="importance-grid">
+      <div class="imp-item"><span class="imp-letter">Character</span><br/> ✅ Prerequisite but fails without cashflow → moderate weight.</div>
+      <div class="imp-item"><span class="imp-letter">Capacity</span><br/> 🏆 <strong>CRITICAL</strong> – DSCR & income stability. The #1 loan decider.</div>
+      <div class="imp-item"><span class="imp-letter">Capital</span><br/> 🏦 Reduces risk, but insufficient alone.</div>
+      <div class="imp-item"><span class="imp-letter">Collateral</span><br/> 🛡️ Secondary safety net; weak capacity = still rejection.</div>
+      <div class="imp-item"><span class="imp-letter">Conditions</span><br/> 🌍 Modifier, never a primary driver.</div>
+    </div>
+    <div class="king-message">
+      👑 <strong>CREDIT VERDICT:</strong> CAPACITY IS KING. Without demonstrable cash flow to service debt, even billion-dollar collateral or perfect character leads to decline. In emerging markets (Zimbabwe), USD cash flow visibility makes or breaks the loan.
+    </div>
+  </div>
+
+  <!-- Zimbabwe case study enhanced -->
+  <div class="case-study">
+    <h2>🇿🇼 Zimbabwe Case Study: Mbare Grocery Distributors</h2>
+    <p><strong>SME profile:</strong> 6 years in operation, supplies 200+ informal retailers. Applied for <strong>US$85,000 working capital</strong> for festive season inventory build-up.</p>
+    <div class="zw-flex">
+      <div class="zw-card"><strong>🧑‍🤝‍🧑 Character</strong> Clear CRB record, 2 prior USD loans repaid on time, strong trade references.</div>
+      <div class="zw-card"><strong>💰 Capacity ⭐</strong> Monthly USD profit $9,200, existing commitments $1,500. Proposed payment $2,100 → DSCR = 2.55x → <strong>primary approval driver</strong></div>
+      <div class="zw-card"><strong>🏦 Capital</strong> Owner injects 18% ($15,300) from retained earnings, good skin-in-game.</div>
+      <div class="zw-card"><strong>🏠 Collateral</strong> Warehouse valued $120k + inventory pledge (125% coverage).</div>
+      <div class="zw-card"><strong>📉 Conditions</strong> Festive demand surge vs forex volatility – stress-tested with devaluation scenario.</div>
+    </div>
+    <p style="background: rgba(0,0,0,0.5); border-radius: 0.9rem; padding: 0.7rem 1rem; margin-top: 0.8rem;"><strong>✅ Decision:</strong> Approved for $75,000 due to <strong>robust capacity</strong> – despite moderate conditions. DSCR above 2.0 sealed the deal. Collateral alone wouldn't have saved a weak cash flow. Proof: Capacity > all.</p>
+  </div>
+
+  <!-- ✨ NEW WORLD-CLASS FEATURE: DSCR Interactive Simulator (Capacity King live) -->
+  <div class="simulator-card">
+    <h3>📐 LIVE DEBT SERVICE COVERAGE RATIO (DSCR)</h3>
+    <p style="margin-bottom: 0.5rem;">See why Capacity rules — adjust income & debt to witness approval dynamics</p>
+    <div class="dscr-controls">
+      <div class="slider-group">
+        <label>💰 Monthly Net Operating Income (USD)</label>
+        <input type="range" id="monthlyIncome" min="2000" max="25000" step="500" value="9200">
+        <span id="incomeValue" style="color:#00f2ff; font-weight:bold;">$9,200</span>
+      </div>
+      <div class="slider-group">
+        <label>📆 Proposed Monthly Debt Payment (USD)</label>
+        <input type="range" id="debtPayment" min="500" max="8000" step="100" value="2100">
+        <span id="paymentValue" style="color:#00f2ff; font-weight:bold;">$2,100</span>
+      </div>
+    </div>
+    <div class="dscr-result">
+      <span>📈 Current DSCR = </span><span id="dscrDisplay" class="dscr-value">2.55</span>
+      <div style="margin-top: 8px;" id="approvalMessage" class="approval-badge">✅ Strong Capacity — Loan Friendly</div>
+      <p style="margin-top: 10px; font-size: 0.8rem;">⚡ Lenders require DSCR ≥1.25x; above 1.5x = low risk. Capacity is undeniable king!</p>
+    </div>
+  </div>
+
+  <!-- Target market & target sale (professional) -->
+  <div class="target-row">
+    <div class="target-box">
+      <h3>🎯 Target Market (Zimbabwe / SADC Focus)</h3>
+      <p>Credit underwriting & portfolio strategy:</p>
+      <div class="input-placeholder">
+        📌 <strong>Ideal Segment:</strong> Formal & semi-formal SMEs in Harare, Bulawayo, Mutare • 2+ years operating • Monthly USD turnover >$7k • Registered with ZIMRA • Positive credit bureau footprint.
+      </div>
+      <p style="font-size:0.8rem; margin-top:0.4rem;"><em>✏️ Customize for your lending memo: cross-border traders, agro-processors, or retail chains.</em></p>
+    </div>
+    <div class="target-box">
+      <h3>💰 Target Loan Product</h3>
+      <p>Working capital & trade finance offering:</p>
+      <div class="input-placeholder">
+        💵 <strong>Product Specs:</strong> US$25k – US$150k short-term facilities • 6–18 months • Interest 11%–15% USD • Secured by inventory/receivables • Flexible repayment aligned with sales cycles.
+      </div>
+      <p style="font-size:0.8rem; margin-top:0.4rem;"><em>✏️ Adapt interest rate and collateral based on institution risk appetite.</em></p>
+    </div>
+  </div>
+
+  <!-- Final insights + LinkedIn takeaways -->
+  <div style="background: rgba(0, 20, 48, 0.7); backdrop-filter: blur(8px); border-radius: 1.8rem; padding: 1rem 1.6rem; margin-top: 1rem; border: 1px solid #0a6cff;">
+    <h3 style="color:#00f2ff; font-size:1.3rem; display:flex; gap:10px;">💡 LinkedIn Executive Summary</h3>
+    <p>✅ <strong>Correct order of evaluation:</strong> Character → Capacity → Capital → Collateral → Conditions. Sequence matters in credit risk.<br>
+    ✅ <strong>Capacity is the most important "C"</strong> — income, cash flow stability, and DSCR dictate loan viability. Without it, all other Cs are irrelevant.<br>
+    ✅ <strong>Zimbabwe evidence:</strong> USD-based cash flow visibility is the ultimate gatekeeper, especially amid forex volatility. Lenders rely heavily on DSCR and sustainable earnings.<br>
+    🚀 <strong>Key takeaway for professionals:</strong> Prioritize capacity analysis in credit memos, stress-test cash flows, and use dynamic tools (DSCR simulators) to drive decisions.</p>
+  </div>
+  
+  <div class="footer-note">
+    🧠 Designed & developed by <strong>Peter Phiri</strong> — World-Class Credit Architecture | Inspired by magpieco.vercel.app aesthetics | Neon blue signature | Capacity King Framework
+  </div>
+</div>
+
+<script>
+  // Chart 1: Importance weight (0–100)
+  const ctx1 = document.getElementById('importanceChart').getContext('2d');
+  new Chart(ctx1, {
+    type: 'bar',
+    data: {
+      labels: ['Character', 'Capacity', 'Capital', 'Collateral', 'Conditions'],
+      datasets: [{
+        label: 'Weight in Credit Decision (%)',
+        data: [75, 98, 70, 65, 60],
+        backgroundColor: ['#2b7be4', '#00f2ff', '#3b82f6', '#1e6fdf', '#5b9bd5'],
+        borderRadius: 12,
+        barPercentage: 0.7,
+        borderColor: '#ffffff30',
+        borderWidth: 0.5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { labels: { color: '#cae3ff', font: { size: 11 } }, position: 'top' },
+        tooltip: { callbacks: { label: (ctx) => `${ctx.raw} / 100 - Capacity supreme` } }
+      },
+      scales: {
+        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Importance Score', color: '#8bcbff' }, ticks: { color: '#b4d4ff' }, grid: { color: '#2a4560' } },
+        x: { ticks: { color: '#e0f0ff', font: { size: 11 } }, grid: { color: '#1f3a55' } }
+      }
+    }
+  });
+
+  // Chart 2: Radar influence
+  const ctx2 = document.getElementById('impactChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'radar',
+    data: {
+      labels: ['Character', 'Capacity', 'Capital', 'Collateral', 'Conditions'],
+      datasets: [{
+        label: 'Influence on Approval (0-100)',
+        data: [82, 96, 75, 68, 58],
+        backgroundColor: 'rgba(0, 242, 255, 0.2)',
+        borderColor: '#00f2ff',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#00f2ff',
+        pointBorderColor: '#ffffff',
+        pointRadius: 5,
+        pointHoverRadius: 7
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        r: { beginAtZero: true, max: 100, ticks: { stepSize: 20, color: '#b0e0ff', backdropColor: 'transparent' }, grid: { color: '#2f5580' }, pointLabels: { color: '#cae3ff' } }
+      },
+      plugins: {
+        tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}` } },
+        legend: { labels: { color: '#cae3ff' } }
+      }
+    }
+  });
+
+  // DSCR interactive simulator (Capacity live demo)
+  const incomeSlider = document.getElementById('monthlyIncome');
+  const debtSlider = document.getElementById('debtPayment');
+  const incomeSpan = document.getElementById('incomeValue');
+  const paymentSpan = document.getElementById('paymentValue');
+  const dscrSpan = document.getElementById('dscrDisplay');
+  const approvalDiv = document.getElementById('approvalMessage');
+
+  function updateDSCR() {
+    let income = parseFloat(incomeSlider.value);
+    let debt = parseFloat(debtSlider.value);
+    incomeSpan.innerText = `$${income.toLocaleString()}`;
+    paymentSpan.innerText = `$${debt.toLocaleString()}`;
+    let dscr = income / debt;
+    dscr = Math.round(dscr * 100) / 100;
+    dscrSpan.innerText = dscr.toFixed(2);
+    
+    if (dscr >= 1.8) {
+      approvalDiv.innerHTML = '✅ EXCEPTIONAL CAPACITY — Highly creditworthy 👑';
+      approvalDiv.style.borderColor = '#00f2ff';
+      approvalDiv.style.background = '#00f2ff20';
+      approvalDiv.style.color = '#baffff';
+    } else if (dscr >= 1.25) {
+      approvalDiv.innerHTML = '👍 Acceptable Capacity — Loan likely approved with monitoring';
+      approvalDiv.style.borderColor = '#2b7be4';
+      approvalDiv.style.background = '#1e88e520';
+      approvalDiv.style.color = '#d6ecff';
+    } else {
+      approvalDiv.innerHTML = '⚠️ WEAK CAPACITY — High default risk. Loan at high probability of decline.';
+      approvalDiv.style.borderColor = '#ff6b6b';
+      approvalDiv.style.background = '#ff6b6b20';
+      approvalDiv.style.color = '#ffbaba';
+    }
+    if (dscr < 1.0) approvalDiv.innerHTML = '❌ CRITICAL CAPACITY FAILURE — Instant Rejection. Capacity is KING.';
+  }
+
+  incomeSlider.addEventListener('input', updateDSCR);
+  debtSlider.addEventListener('input', updateDSCR);
+  updateDSCR();
+</script>
+</body>
+</html>
